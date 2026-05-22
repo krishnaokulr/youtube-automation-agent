@@ -1,81 +1,179 @@
+# =============================================================================
+# YouTube Automation Agent - Enhanced .gitignore
+# =============================================================================
+
+# -----------------------------------------------------------------------------
 # Dependencies
+# -----------------------------------------------------------------------------
 node_modules/
+.pnp/
+.pnp.js
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+package-lock.json
 
-# Environment variables and credentials
+# -----------------------------------------------------------------------------
+# Environment Variables & Secrets (CRITICAL)
+# -----------------------------------------------------------------------------
 .env
+.env.*
+!.env.example
+!.env.*.example
 .env.local
+.env.*.local
+.env.development
 .env.production
+.env.test
+
+# Credential files (never commit these)
 config/credentials.json
 config/tokens.json
 config/*.key
 config/*.pem
-
-# API Keys and Secrets
+config/*.crt
+config/*.cert
 *.key
 *.pem
-*.cert
 *.crt
+*.cert
+secrets/
+*.secret
 
+# -----------------------------------------------------------------------------
+# Generated Content & Media (This project generates a lot)
+# -----------------------------------------------------------------------------
 # Database
-data/*.db
-data/*.sqlite
-data/*.db-journal
+*.db
+*.db-journal
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
+data/*.db*
+data/youtube_automation.db
 
+# Generated video / audio / image outputs
+data/videos/**
+data/audio/**
+data/captions/**
+data/scripts/**
+data/assets/**
+data/production/**
+data/frames/**
+uploads/**
+temp/**
+tmp/**
+output/**
+
+# Media file types (scoped to generated folders only)
+# We do NOT ignore these globally because dashboard/ or docs may need images
+**/*.mp4
+**/*.webm
+**/*.mkv
+**/*.avi
+**/*.mov
+**/*.mp3
+**/*.wav
+**/*.m4a
+
+# Generated thumbnails and frames (but allow example assets)
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.gif
+**/*.webp
+!**/examples/**
+!**/assets/examples/**
+!**/public/examples/**
+!**/dashboard/**
+!**/*template*.png
+!**/*template*.jpg
+
+# -----------------------------------------------------------------------------
 # Logs
+# -----------------------------------------------------------------------------
 logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
 
-# Temporary files
-temp/
-tmp/
-uploads/
+# -----------------------------------------------------------------------------
+# Temporary & Cache Files
+# -----------------------------------------------------------------------------
 *.tmp
+*.temp
+.cache/
+.eslintcache
+*.tsbuildinfo
+*.swp
+*.swo
+*~
 
-# OS Files
+# -----------------------------------------------------------------------------
+# OS Generated Files
+# -----------------------------------------------------------------------------
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# IDE
+# -----------------------------------------------------------------------------
+# IDE / Editor
+# -----------------------------------------------------------------------------
 .vscode/
 .idea/
-*.swp
-*.swo
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
 
-# Test coverage
+# -----------------------------------------------------------------------------
+# Testing & Coverage
+# -----------------------------------------------------------------------------
 coverage/
 .nyc_output/
+test-results/
+playwright-report/
+playwright/.cache/
+*.lcov
 
-# Build outputs
+# -----------------------------------------------------------------------------
+# Build / Distribution
+# -----------------------------------------------------------------------------
 dist/
 build/
+out/
+.next/
+.nuxt/
 
-# YouTube specific
-*.mp4
-*.mp3
-*.wav
-*.webm
-*.mkv
-*.avi
+# -----------------------------------------------------------------------------
+# Playwright (Browser automation - this project uses it heavily)
+# -----------------------------------------------------------------------------
+test-results/
+playwright-report/
+playwright/.cache/
+**/.playwright/
 
-# Image files (except examples)
-*.jpg
-*.jpeg
-*.png
-*.gif
-!examples/*.png
-!examples/*.jpg
-
-# Backup files
+# -----------------------------------------------------------------------------
+# Backup & Archive
+# -----------------------------------------------------------------------------
 *.backup
 *.bak
 backup/
+archives/
+*.zip
+*.tar.gz
 
-# Cache
-.cache/
-*.cache
+# -----------------------------------------------------------------------------
+# Project Specific
+# -----------------------------------------------------------------------------
+# Frames extracted during video generation
+data/videos/frames/
+
+# Any local development artifacts
+.local/
+*.local.json
