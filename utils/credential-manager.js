@@ -378,13 +378,19 @@ class CredentialManager {
       // Files might not exist yet
     }
 
-    const requiredCredentials = ['youtube', 'openai'];
+    const requiredCredentials = ['youtube'];
     const missing = [];
 
     for (const service of requiredCredentials) {
       if (!this.credentials[service]) {
         missing.push(service);
       }
+    }
+
+    // Allow either OpenAI or Gemini as AI provider
+    const hasAIProvider = this.credentials.openai || this.credentials.gemini;
+    if (!hasAIProvider) {
+      missing.push('openai or gemini');
     }
 
     if (missing.length > 0) {
@@ -407,6 +413,7 @@ class CredentialManager {
     const results = {
       youtube: false,
       openai: false,
+      gemini: false,
       azureSpeech: false
     };
 
@@ -439,6 +446,21 @@ class CredentialManager {
       } catch (error) {
         console.log(chalk.red('❌ OpenAI API connection failed'));
         this.logger.error('OpenAI API test failed:', error);
+      }
+    }
+
+    // Test Gemini API
+    if (this.credentials.gemini) {
+      try {
+        const { GoogleGenerativeAI } = require('@google/generative-ai');
+        const genAI = new GoogleGenerativeAI(this.credentials.gemini.apiKey);
+        const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
+        await model.generateContent('test');
+        results.gemini = true;
+        console.log(chalk.green('✅ Gemini API connection successful'));
+      } catch (error) {
+        console.log(chalk.red('❌ Gemini API connection failed'));
+        this.logger.error('Gemini API test failed:', error);
       }
     }
 
